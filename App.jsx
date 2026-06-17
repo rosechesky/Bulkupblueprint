@@ -12,9 +12,8 @@ const WORKOUTS = {
       { id: "a1", name: "Incline Dumbbell Press", sets: 4, reps: "8-12", rest: "2 min", cue: "Control the negative. No bounce off the chest." },
       { id: "a2", name: "Flat Bench Press", sets: 4, reps: "8-12", rest: "2 min", cue: "Feet planted, slight arch, bar path stays straight." },
       { id: "a3", name: "Machine Chest Flyes", sets: 3, reps: "8-12", rest: "90 sec", cue: "Squeeze and hold for a beat at full contraction." },
-      { id: "a4", name: "Rope Pushdowns", sets: 3, reps: "8-12", rest: "45 sec", cue: "Elbows pinned to your sides, only forearm moves." },
-      { id: "a5", name: "Straight-Bar Pushdowns", sets: 3, reps: "8-12", rest: "45 sec", cue: "Same as rope - upper arm stays still, hits the other head." },
-      { id: "a6", name: "Leg or Knee Raises", sets: 3, reps: "10-12", rest: "60 sec", cue: "Controlled. Pause mid-set if you need to." },
+      { id: "a4", name: "Cable Rope Pushdowns", sets: 3, reps: "8-12", rest: "45 sec", cue: "Elbows pinned to your sides, only forearm moves." },
+      { id: "a5", name: "Cable Straight-Bar Pushdowns", sets: 3, reps: "8-12", rest: "45 sec", cue: "Same as rope - upper arm stays still, hits the other head." },
     ],
   },
   B: {
@@ -28,12 +27,11 @@ const WORKOUTS = {
       { id: "b4", name: "Dumbbell Curls", sets: 3, reps: "8-12", rest: "60 sec", cue: "No swinging the upper arm. Alternate or both together." },
       { id: "b5", name: "Hammer Curls", sets: 3, reps: "8-12", rest: "60 sec", cue: "Neutral grip, same strict form." },
       { id: "b6", name: "Cable Bar Curl", sets: 3, reps: "8-12", rest: "60 sec", cue: "Straight bar at the bottom of the cable. Big contraction." },
-      { id: "b7", name: "Crunches", sets: 3, reps: "10-12", rest: "60 sec", cue: "Hands on head, don't pull on it. Lift upper back only." },
     ],
   },
   C: {
     name: "Workout C",
-    focus: "Legs, Shoulders & Abs",
+    focus: "Legs & Shoulders",
     color: "#B5482A",
     exercises: [
       { id: "c1", name: "Goblet / Smith / Barbell Squat", sets: 4, reps: "8-12", rest: "2.5 min", cue: "Start goblet. Move to Smith or barbell once goblet weight gets hard to hold." },
@@ -41,11 +39,16 @@ const WORKOUTS = {
       { id: "c3", name: "Hamstring Curl", sets: 3, reps: "8-12", rest: "90 sec", cue: "Balance out the quad work - don't skip this." },
       { id: "c4", name: "Dumbbell Shoulder Press", sets: 4, reps: "8-12", rest: "2 min", cue: "Slight incline on the bench. Lets you lift more, still hits front delts." },
       { id: "c5", name: "Lateral Raises", sets: 4, reps: "8-12", rest: "60 sec", cue: "Slight bend in arms, come up slightly forward, not straight out. To shoulder height." },
-      { id: "c6", name: "Face Pulls or Reverse Fly", sets: 3, reps: "8-12", rest: "60 sec", cue: "Rope high, pull to your face, overhand grip." },
-      { id: "c7", name: "Mountain Climbers", sets: 3, reps: "16-20 total", rest: "60 sec", cue: "Not cardio - slow and controlled, knee to forearm." },
+      { id: "c6", name: "Cable Face Pulls or Reverse Fly Machine", sets: 3, reps: "8-12", rest: "60 sec", cue: "Rope high, pull to your face, overhand grip." },
     ],
   },
 };
+
+const ABS_EXERCISES = [
+  { id: "abs1", name: "Leg or Knee Raises", sets: 3, reps: "10-12", rest: "60 sec", cue: "Controlled. Pause mid-set if you need to." },
+  { id: "abs2", name: "Crunches", sets: 3, reps: "10-12", rest: "60 sec", cue: "Hands on head, don't pull on it. Lift upper back only." },
+  { id: "abs3", name: "Mountain Climbers", sets: 3, reps: "16-20 total", rest: "60 sec", cue: "Not cardio - slow and controlled, knee to forearm." },
+];
 
 const ROTATION_ORDER = ["A", "B", "C"];
 
@@ -54,6 +57,7 @@ const RULES = [
   { title: "The 8-12 rule", body: "Stay in the 8-12 rep range on everything. If you hit 12 reps and could still knock out 3 or more on top of that, the weight is too light - go up next time. Can't get 8 clean reps? Bring the weight down." },
   { title: "3-4 sets per exercise", body: "That's the standard across the board unless noted otherwise." },
   { title: "The rotation never stops", body: "A, B, C, A, B, C - keep cycling, in order, no matter what day it is. Train 2 days a week or 5, it doesn't matter - whenever you show up, you just do the next letter in line." },
+  { title: "Abs are separate", body: "Abs aren't tied to A, B, or C. Tack them onto the end of any workout, 2-3 times a week, whenever it fits for you." },
 ];
 
 const TOTAL_WEEKS = 8;
@@ -235,6 +239,30 @@ function ExerciseRow({ ex, weekNum, completed, toggleComplete, logs, setLog }) {
   );
 }
 
+function AbsCard({ weekNum, completed, toggleComplete, logs, setLog }) {
+  return (
+    <div className="space-y-3 pt-2 border-t border-stone-800">
+      <div className="flex items-center gap-3 mb-1 pt-3">
+        <div
+          className="w-9 h-9 rounded-md flex items-center justify-center font-bold text-stone-950 flex-shrink-0"
+          style={{ background: "#7A6A8C" }}
+        >
+          +
+        </div>
+        <div>
+          <div className="font-bold text-stone-100 leading-tight">Abs</div>
+          <div className="text-xs text-stone-500">Tack onto any workout, 2-3x a week</div>
+        </div>
+      </div>
+      <div className="space-y-2">
+        {ABS_EXERCISES.map((ex) => (
+          <ExerciseRow key={ex.id} ex={ex} weekNum={weekNum} completed={completed} toggleComplete={toggleComplete} logs={logs} setLog={setLog} />
+        ))}
+      </div>
+    </div>
+  );
+}
+
 function WorkoutCard({ letter, weekNum, completed, toggleComplete, logs, setLog }) {
   const w = WORKOUTS[letter];
   return (
@@ -359,6 +387,7 @@ function WeekView({ weekNum, completed, toggleComplete, logs, setLog }) {
       </div>
 
       <WorkoutCard letter={activeLetter} weekNum={weekNum} completed={completed} toggleComplete={toggleComplete} logs={logs} setLog={setLog} />
+      <AbsCard weekNum={weekNum} completed={completed} toggleComplete={toggleComplete} logs={logs} setLog={setLog} />
     </div>
   );
 }
