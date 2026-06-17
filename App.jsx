@@ -51,9 +51,9 @@ const ROTATION_ORDER = ["A", "B", "C"];
 
 const RULES = [
   { title: "Form before weight", body: "No swinging, no cheating reps. Lock in good form first - the weight comes after." },
-  { title: "The 8-12 rule", body: "Stay in the 8-12 rep range on everything. Hit 12 with 3+ reps left in the tank? Go up in weight next time. Can't get 8 clean reps? Bring the weight down." },
+  { title: "The 8-12 rule", body: "Stay in the 8-12 rep range on everything. If you hit 12 reps and could still knock out 3 or more on top of that, the weight is too light - go up next time. Can't get 8 clean reps? Bring the weight down." },
   { title: "3-4 sets per exercise", body: "That's the standard across the board unless noted otherwise." },
-  { title: "The rotation never stops", body: "A, B, C, A, B, C - keep cycling regardless of which day of the week it lands on. Train 3 days a week or 5, the order doesn't change." },
+  { title: "The rotation never stops", body: "A, B, C, A, B, C - keep cycling, in order, no matter what day it is. Train 2 days a week or 5, it doesn't matter - whenever you show up, you just do the next letter in line." },
 ];
 
 const TOTAL_WEEKS = 8;
@@ -126,7 +126,6 @@ function RotationDial({ activeIndex }) {
 }
 
 function ProgressHistory({ ex, weekNum, logs }) {
-  // Gather logged weights for this exercise across all weeks up to and including current
   const history = [];
   for (let w = 1; w <= weekNum; w++) {
     const entry = logs[`${w}:${ex.id}`];
@@ -337,7 +336,7 @@ function WeekView({ weekNum, completed, toggleComplete, logs, setLog }) {
       <div>
         <div className="text-amber-600 text-xs font-bold tracking-widest uppercase mb-1">Week {weekNum} of {TOTAL_WEEKS}</div>
         <h2 className="text-2xl font-black text-stone-50">Pick your next workout</h2>
-        <p className="text-stone-500 text-sm mt-1">Same 3 workouts all 8 weeks. Just add weight as it gets easier.</p>
+        <p className="text-stone-500 text-sm mt-1">Same 3 workouts all 8 weeks. Tap whichever one comes next for you - it doesn't have to follow a calendar.</p>
       </div>
 
       <div className="flex justify-center">
@@ -364,7 +363,7 @@ function WeekView({ weekNum, completed, toggleComplete, logs, setLog }) {
   );
 }
 
-const ACCESS_PASSWORD = "BUILTFROMNOTHING"; // change this to whatever password you give buyers
+const ACCESS_PASSWORD = "BUILTFROMNOTHING";
 
 function useAccess() {
   const [unlocked, setUnlocked] = useState(false);
